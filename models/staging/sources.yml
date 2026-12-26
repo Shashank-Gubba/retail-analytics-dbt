@@ -1,0 +1,27 @@
+version: 2
+sources:
+- name: retail_raw
+  schema: retail_raw
+  description: Synthetic retail source tables loaded in a single transaction.
+  config:
+    loaded_at_field: _loaded_at
+    freshness:
+      warn_after:
+        count: 12
+        period: hour
+      error_after:
+        count: 24
+        period: hour
+  tables:
+  - name: customers
+    description: One record per customer.
+  - name: products
+    description: One catalog item per product.
+  - name: orders
+    description: One order header regardless of order status.
+  - name: order_items
+    description: One product line per order.
+  - name: payments
+    description: One payment state per order in this simulation.
+  - name: returns
+    description: Return events referencing an order line.

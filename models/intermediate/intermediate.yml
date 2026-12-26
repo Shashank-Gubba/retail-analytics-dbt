@@ -1,0 +1,6 @@
+version: 2
+models:
+  - name: int_order_items
+    description: Order line with discount, aggregated returns and net cost; preserves original sale date.
+  - name: int_orders
+    description: Reconciles order headers, item totals and captured payments at order grain.

@@ -1,0 +1,202 @@
+version: 2
+models:
+- name: dim_customers
+  description: One customer.
+  columns:
+  - name: customer_id
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+    - unique:
+        config:
+          tags:
+          - mart_checks
+- name: dim_products
+  description: One product.
+  columns:
+  - name: product_id
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+    - unique:
+        config:
+          tags:
+          - mart_checks
+- name: fct_sales
+  description: One completed order line, with returns attributed to the original sale
+    date.
+  columns:
+  - name: order_item_id
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+    - unique:
+        config:
+          tags:
+          - mart_checks
+  - name: customer_id
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+    - relationships:
+        config:
+          tags:
+          - mart_checks
+        arguments:
+          to: '{{ ref(''dim_customers'') }}'
+          field: customer_id
+  - name: product_id
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+    - relationships:
+        config:
+          tags:
+          - mart_checks
+        arguments:
+          to: '{{ ref(''dim_products'') }}'
+          field: product_id
+  - name: net_sales_usd
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+  - name: gross_profit_usd
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+  - name: quantity
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+  - name: returned_quantity
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+- name: fct_orders
+  description: One completed order, excluding pending and cancelled orders.
+  columns:
+  - name: order_id
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+    - unique:
+        config:
+          tags:
+          - mart_checks
+  - name: customer_id
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+    - relationships:
+        config:
+          tags:
+          - mart_checks
+        arguments:
+          to: '{{ ref(''dim_customers'') }}'
+          field: customer_id
+  - name: net_sales_usd
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+  - name: gross_profit_usd
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+  - name: quantity
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+  - name: returned_quantity
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+- name: mart_daily_sales
+  description: Daily completed sales by region and channel.
+  columns:
+  - name: order_date
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+  - name: region
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+  - name: channel
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+- name: mart_product_performance
+  description: Lifetime-in-window performance for each sold product.
+  columns:
+  - name: product_id
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+    - unique:
+        config:
+          tags:
+          - mart_checks
+- name: mart_customer_value
+  description: Observed customer value and repeat purchase indicator within this dataset.
+  columns:
+  - name: customer_id
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+    - unique:
+        config:
+          tags:
+          - mart_checks
+- name: mart_monthly_sales
+  description: Monthly sales and month-over-month growth (only consecutive months).
+  columns:
+  - name: sales_month
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - mart_checks
+    - unique:
+        config:
+          tags:
+          - mart_checks

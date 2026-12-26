@@ -1,0 +1,8 @@
+.git
+.venv
+.env
+data
+target
+logs
+reports/run-*
+__pycache__

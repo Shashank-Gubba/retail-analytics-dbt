@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/
+target/
+logs/
+dbt_packages/
+reports/run-*/
+.user.yml
+.DS_Store

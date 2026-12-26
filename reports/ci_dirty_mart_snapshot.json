@@ -1,0 +1,34 @@
+{
+  "dim_customers": {
+    "row_count": 375,
+    "content_fingerprint": "843095ac8c08a6a4883b6cf44e4b6615"
+  },
+  "dim_products": {
+    "row_count": 300,
+    "content_fingerprint": "a7c1743e25aaabba237e0e538c4ed963"
+  },
+  "fct_orders": {
+    "row_count": 2763,
+    "content_fingerprint": "6908741ad9a3d7c59700158e9d066650"
+  },
+  "fct_sales": {
+    "row_count": 6907,
+    "content_fingerprint": "99ab951bfc3924bcfcb76885ae9fa1f9"
+  },
+  "mart_daily_sales": {
+    "row_count": 1748,
+    "content_fingerprint": "ba2ea17191d323bd3645d0c58b153120"
+  },
+  "mart_product_performance": {
+    "row_count": 300,
+    "content_fingerprint": "d4f981034ca213d05c9faa88d6810fe8"
+  },
+  "mart_customer_value": {
+    "row_count": 375,
+    "content_fingerprint": "9db80b13c76196af7fca7d3084943613"
+  },
+  "mart_monthly_sales": {
+    "row_count": 13,
+    "content_fingerprint": "ea1c91d29a32b541623e2fc53ac87821"
+  }
+}

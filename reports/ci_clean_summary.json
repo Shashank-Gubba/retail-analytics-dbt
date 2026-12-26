@@ -1,0 +1,74 @@
+{
+  "orders_requested": 3000,
+  "dirty": false,
+  "seed": 42,
+  "as_of": "2026-12-19",
+  "phases": [
+    {
+      "phase": "freshness",
+      "exit_code": 0,
+      "counts": {
+        "pass": 6
+      },
+      "nonpassing": []
+    },
+    {
+      "phase": "prepare",
+      "exit_code": 0,
+      "counts": {
+        "success": 8
+      },
+      "nonpassing": []
+    },
+    {
+      "phase": "quality_gate",
+      "exit_code": 0,
+      "counts": {
+        "pass": 75
+      },
+      "nonpassing": []
+    },
+    {
+      "phase": "marts",
+      "exit_code": 0,
+      "counts": {
+        "success": 8
+      },
+      "nonpassing": []
+    },
+    {
+      "phase": "mart_checks",
+      "exit_code": 0,
+      "counts": {
+        "pass": 34
+      },
+      "nonpassing": []
+    },
+    {
+      "phase": "docs",
+      "exit_code": 0,
+      "counts": {
+        "success": 125
+      },
+      "nonpassing": []
+    }
+  ],
+  "marts_built": true,
+  "generated_rows": {
+    "customers": 375,
+    "products": 300,
+    "orders": 3000,
+    "order_items": 7515,
+    "payments": 3000,
+    "returns": 372
+  },
+  "loaded_rows": {
+    "customers": 375,
+    "products": 300,
+    "orders": 3000,
+    "order_items": 7515,
+    "payments": 3000,
+    "returns": 372
+  },
+  "outcome": "passed"
+}

@@ -1,0 +1,10 @@
+{
+  "completed_orders": 92099,
+  "net_sales_usd": "89605980.74",
+  "gross_profit_usd": "41299099.28",
+  "units_sold": "577533",
+  "units_returned": "23995",
+  "fct_orders_aggregate_unchanged_after_dirty_run": true,
+  "ci_smoke_test_order_count": 3000,
+  "ci_smoke_test_all_eight_mart_fingerprints_unchanged": true
+}

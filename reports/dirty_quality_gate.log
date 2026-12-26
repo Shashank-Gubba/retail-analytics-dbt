@@ -1,0 +1,252 @@
+21:07:34  Running with dbt=1.11.17
+21:07:34  Registered adapter: postgres=1.10.2
+21:07:34  Found 16 models, 109 data tests, 6 sources, 481 macros
+21:07:34  
+21:07:34  Concurrency: 4 threads (target='dev')
+21:07:34  
+21:07:35  1 of 75 START test accepted_values_stg_customers_region__Northeast__Midwest__South__West  [RUN]
+21:07:35  2 of 75 START test accepted_values_stg_customers_segment__standard__loyalty__premium  [RUN]
+21:07:35  3 of 75 START test accepted_values_stg_orders_channel__online__store ........... [RUN]
+21:07:35  4 of 75 START test accepted_values_stg_orders_status__completed__pending__cancelled  [RUN]
+21:07:35  1 of 75 PASS accepted_values_stg_customers_region__Northeast__Midwest__South__West  [PASS in 0.12s]
+21:07:35  2 of 75 PASS accepted_values_stg_customers_segment__standard__loyalty__premium . [PASS in 0.12s]
+21:07:35  5 of 75 START test accepted_values_stg_payments_payment_method__card__cash__wallet  [RUN]
+21:07:35  6 of 75 START test accepted_values_stg_payments_payment_status__captured__pending__voided  [RUN]
+21:07:35  4 of 75 FAIL 1 accepted_values_stg_orders_status__completed__pending__cancelled  [FAIL 1 in 0.15s]
+21:07:35  3 of 75 PASS accepted_values_stg_orders_channel__online__store ................. [PASS in 0.16s]
+21:07:35  7 of 75 START test column_range_stg_order_items_quantity__1 .................... [RUN]
+21:07:35  8 of 75 START test column_range_stg_order_items_unit_cost_cents__0 ............. [RUN]
+21:07:35  5 of 75 PASS accepted_values_stg_payments_payment_method__card__cash__wallet ... [PASS in 0.08s]
+21:07:35  6 of 75 PASS accepted_values_stg_payments_payment_status__captured__pending__voided  [PASS in 0.07s]
+21:07:35  9 of 75 START test column_range_stg_order_items_unit_discount_cents__0 ......... [RUN]
+21:07:35  10 of 75 START test column_range_stg_order_items_unit_price_cents__1 ........... [RUN]
+21:07:35  8 of 75 PASS column_range_stg_order_items_unit_cost_cents__0 ................... [PASS in 0.09s]
+21:07:35  7 of 75 PASS column_range_stg_order_items_quantity__1 .......................... [PASS in 0.10s]
+21:07:35  11 of 75 START test column_range_stg_orders_order_total_cents__0 ............... [RUN]
+21:07:35  12 of 75 START test column_range_stg_payments_amount_cents__0 .................. [RUN]
+21:07:35  9 of 75 PASS column_range_stg_order_items_unit_discount_cents__0 ............... [PASS in 0.10s]
+21:07:35  10 of 75 PASS column_range_stg_order_items_unit_price_cents__1 ................. [PASS in 0.11s]
+21:07:35  13 of 75 START test column_range_stg_products_list_price_cents__1 .............. [RUN]
+21:07:35  14 of 75 START test column_range_stg_products_unit_cost_cents__0 ............... [RUN]
+21:07:35  12 of 75 PASS column_range_stg_payments_amount_cents__0 ........................ [PASS in 0.06s]
+21:07:35  15 of 75 START test column_range_stg_returns_quantity__1 ....................... [RUN]
+21:07:35  11 of 75 PASS column_range_stg_orders_order_total_cents__0 ..................... [PASS in 0.08s]
+21:07:35  16 of 75 START test column_range_stg_returns_refund_cents__0 ................... [RUN]
+21:07:35  14 of 75 PASS column_range_stg_products_unit_cost_cents__0 ..................... [PASS in 0.07s]
+21:07:35  13 of 75 FAIL 1 column_range_stg_products_list_price_cents__1 .................. [FAIL 1 in 0.08s]
+21:07:35  17 of 75 START test customer_order_dates ....................................... [RUN]
+21:07:35  18 of 75 START test daily_volume_anomaly ....................................... [RUN]
+21:07:35  15 of 75 PASS column_range_stg_returns_quantity__1 ............................. [PASS in 0.07s]
+21:07:35  19 of 75 START test item_discount_bounds ....................................... [RUN]
+21:07:35  16 of 75 PASS column_range_stg_returns_refund_cents__0 ......................... [PASS in 0.07s]
+21:07:35  20 of 75 START test nonempty_orders ............................................ [RUN]
+21:07:35  20 of 75 PASS nonempty_orders .................................................. [PASS in 0.03s]
+21:07:35  21 of 75 START test not_null_stg_customers__loaded_at .......................... [RUN]
+21:07:35  18 of 75 PASS daily_volume_anomaly ............................................. [PASS in 0.07s]
+21:07:35  22 of 75 START test not_null_stg_customers_customer_id ......................... [RUN]
+21:07:35  19 of 75 PASS item_discount_bounds ............................................. [PASS in 0.09s]
+21:07:35  23 of 75 START test not_null_stg_customers_region .............................. [RUN]
+21:07:35  17 of 75 PASS customer_order_dates ............................................. [PASS in 0.12s]
+21:07:35  24 of 75 START test not_null_stg_customers_segment ............................. [RUN]
+21:07:35  21 of 75 PASS not_null_stg_customers__loaded_at ................................ [PASS in 0.07s]
+21:07:35  25 of 75 START test not_null_stg_customers_signup_date ......................... [RUN]
+21:07:35  22 of 75 PASS not_null_stg_customers_customer_id ............................... [PASS in 0.07s]
+21:07:35  26 of 75 START test not_null_stg_order_items__loaded_at ........................ [RUN]
+21:07:35  23 of 75 FAIL 1 not_null_stg_customers_region .................................. [FAIL 1 in 0.08s]
+21:07:35  27 of 75 START test not_null_stg_order_items_order_id .......................... [RUN]
+21:07:35  24 of 75 PASS not_null_stg_customers_segment ................................... [PASS in 0.07s]
+21:07:35  25 of 75 PASS not_null_stg_customers_signup_date ............................... [PASS in 0.06s]
+21:07:35  28 of 75 START test not_null_stg_order_items_order_item_id ..................... [RUN]
+21:07:35  29 of 75 START test not_null_stg_order_items_product_id ........................ [RUN]
+21:07:35  26 of 75 PASS not_null_stg_order_items__loaded_at .............................. [PASS in 0.08s]
+21:07:35  30 of 75 START test not_null_stg_order_items_quantity .......................... [RUN]
+21:07:35  29 of 75 PASS not_null_stg_order_items_product_id .............................. [PASS in 0.08s]
+21:07:35  27 of 75 PASS not_null_stg_order_items_order_id ................................ [PASS in 0.10s]
+21:07:35  28 of 75 PASS not_null_stg_order_items_order_item_id ........................... [PASS in 0.08s]
+21:07:35  31 of 75 START test not_null_stg_order_items_unit_cost_cents ................... [RUN]
+21:07:35  32 of 75 START test not_null_stg_order_items_unit_discount_cents ............... [RUN]
+21:07:35  33 of 75 START test not_null_stg_order_items_unit_price_cents .................. [RUN]
+21:07:35  30 of 75 PASS not_null_stg_order_items_quantity ................................ [PASS in 0.18s]
+21:07:35  34 of 75 START test not_null_stg_orders__loaded_at ............................. [RUN]
+21:07:35  32 of 75 PASS not_null_stg_order_items_unit_discount_cents ..................... [PASS in 0.17s]
+21:07:35  31 of 75 PASS not_null_stg_order_items_unit_cost_cents ......................... [PASS in 0.17s]
+21:07:35  35 of 75 START test not_null_stg_orders_channel ................................ [RUN]
+21:07:35  36 of 75 START test not_null_stg_orders_customer_id ............................ [RUN]
+21:07:35  33 of 75 PASS not_null_stg_order_items_unit_price_cents ........................ [PASS in 0.18s]
+21:07:35  37 of 75 START test not_null_stg_orders_order_date ............................. [RUN]
+21:07:35  34 of 75 PASS not_null_stg_orders__loaded_at ................................... [PASS in 0.07s]
+21:07:35  38 of 75 START test not_null_stg_orders_order_id ............................... [RUN]
+21:07:35  36 of 75 PASS not_null_stg_orders_customer_id .................................. [PASS in 0.07s]
+21:07:35  39 of 75 START test not_null_stg_orders_order_total_cents ...................... [RUN]
+21:07:36  35 of 75 PASS not_null_stg_orders_channel ...................................... [PASS in 0.11s]
+21:07:36  40 of 75 START test not_null_stg_orders_status ................................. [RUN]
+21:07:36  37 of 75 PASS not_null_stg_orders_order_date ................................... [PASS in 0.10s]
+21:07:36  38 of 75 PASS not_null_stg_orders_order_id ..................................... [PASS in 0.09s]
+21:07:36  41 of 75 START test not_null_stg_payments__loaded_at ........................... [RUN]
+21:07:36  42 of 75 START test not_null_stg_payments_amount_cents ......................... [RUN]
+21:07:36  39 of 75 PASS not_null_stg_orders_order_total_cents ............................ [PASS in 0.09s]
+21:07:36  43 of 75 START test not_null_stg_payments_order_id ............................. [RUN]
+21:07:36  41 of 75 PASS not_null_stg_payments__loaded_at ................................. [PASS in 0.07s]
+21:07:36  44 of 75 START test not_null_stg_payments_payment_id ........................... [RUN]
+21:07:36  42 of 75 PASS not_null_stg_payments_amount_cents ............................... [PASS in 0.06s]
+21:07:36  45 of 75 START test not_null_stg_payments_payment_method ....................... [RUN]
+21:07:36  40 of 75 PASS not_null_stg_orders_status ....................................... [PASS in 0.11s]
+21:07:36  46 of 75 START test not_null_stg_payments_payment_status ....................... [RUN]
+21:07:36  43 of 75 PASS not_null_stg_payments_order_id ................................... [PASS in 0.07s]
+21:07:36  47 of 75 START test not_null_stg_products__loaded_at ........................... [RUN]
+21:07:36  44 of 75 PASS not_null_stg_payments_payment_id ................................. [PASS in 0.07s]
+21:07:36  48 of 75 START test not_null_stg_products_category ............................. [RUN]
+21:07:36  45 of 75 PASS not_null_stg_payments_payment_method ............................. [PASS in 0.08s]
+21:07:36  49 of 75 START test not_null_stg_products_list_price_cents ..................... [RUN]
+21:07:36  47 of 75 PASS not_null_stg_products__loaded_at ................................. [PASS in 0.05s]
+21:07:36  50 of 75 START test not_null_stg_products_product_id ........................... [RUN]
+21:07:36  46 of 75 PASS not_null_stg_payments_payment_status ............................. [PASS in 0.08s]
+21:07:36  51 of 75 START test not_null_stg_products_product_name ......................... [RUN]
+21:07:36  48 of 75 PASS not_null_stg_products_category ................................... [PASS in 0.07s]
+21:07:36  52 of 75 START test not_null_stg_products_unit_cost_cents ...................... [RUN]
+21:07:36  49 of 75 PASS not_null_stg_products_list_price_cents ........................... [PASS in 0.07s]
+21:07:36  53 of 75 START test not_null_stg_returns__loaded_at ............................ [RUN]
+21:07:36  50 of 75 PASS not_null_stg_products_product_id ................................. [PASS in 0.07s]
+21:07:36  54 of 75 START test not_null_stg_returns_order_item_id ......................... [RUN]
+21:07:36  51 of 75 PASS not_null_stg_products_product_name ............................... [PASS in 0.07s]
+21:07:36  55 of 75 START test not_null_stg_returns_quantity .............................. [RUN]
+21:07:36  52 of 75 PASS not_null_stg_products_unit_cost_cents ............................ [PASS in 0.08s]
+21:07:36  56 of 75 START test not_null_stg_returns_refund_cents .......................... [RUN]
+21:07:36  53 of 75 PASS not_null_stg_returns__loaded_at .................................. [PASS in 0.07s]
+21:07:36  57 of 75 START test not_null_stg_returns_return_date ........................... [RUN]
+21:07:36  54 of 75 PASS not_null_stg_returns_order_item_id ............................... [PASS in 0.07s]
+21:07:36  58 of 75 START test not_null_stg_returns_return_id ............................. [RUN]
+21:07:36  55 of 75 PASS not_null_stg_returns_quantity .................................... [PASS in 0.07s]
+21:07:36  59 of 75 START test order_total_reconciliation ................................. [RUN]
+21:07:36  56 of 75 PASS not_null_stg_returns_refund_cents ................................ [PASS in 0.07s]
+21:07:36  60 of 75 START test payment_reconciliation ..................................... [RUN]
+21:07:36  57 of 75 PASS not_null_stg_returns_return_date ................................. [PASS in 0.07s]
+21:07:36  58 of 75 PASS not_null_stg_returns_return_id ................................... [PASS in 0.06s]
+21:07:36  61 of 75 START test refund_reconciliation ...................................... [RUN]
+21:07:36  62 of 75 START test relationships_stg_order_items_order_id__order_id___ref_stg_orders_  [RUN]
+21:07:36  62 of 75 PASS relationships_stg_order_items_order_id__order_id___ref_stg_orders_  [PASS in 0.11s]
+21:07:36  63 of 75 START test relationships_stg_order_items_product_id__product_id___ref_stg_products_  [RUN]
+21:07:36  61 of 75 FAIL 1 refund_reconciliation .......................................... [FAIL 1 in 0.13s]
+21:07:36  64 of 75 START test relationships_stg_orders_customer_id__customer_id___ref_stg_customers_  [RUN]
+21:07:36  60 of 75 FAIL 2 payment_reconciliation ......................................... [FAIL 2 in 0.19s]
+21:07:36  65 of 75 START test relationships_stg_payments_order_id__order_id___ref_stg_orders_  [RUN]
+21:07:36  64 of 75 FAIL 1 relationships_stg_orders_customer_id__customer_id___ref_stg_customers_  [FAIL 1 in 0.05s]
+21:07:36  66 of 75 START test relationships_stg_returns_order_item_id__order_item_id___ref_stg_order_items_  [RUN]
+21:07:36  63 of 75 PASS relationships_stg_order_items_product_id__product_id___ref_stg_products_  [PASS in 0.10s]
+21:07:36  67 of 75 START test return_eligibility ......................................... [RUN]
+21:07:36  59 of 75 FAIL 2 order_total_reconciliation ..................................... [FAIL 2 in 0.31s]
+21:07:36  68 of 75 START test return_quantity_bounds ..................................... [RUN]
+21:07:36  65 of 75 PASS relationships_stg_payments_order_id__order_id___ref_stg_orders_ .. [PASS in 0.11s]
+21:07:36  69 of 75 START test unique_stg_customers_customer_id ........................... [RUN]
+21:07:36  66 of 75 PASS relationships_stg_returns_order_item_id__order_item_id___ref_stg_order_items_  [PASS in 0.12s]
+21:07:36  70 of 75 START test unique_stg_order_items_order_item_id ....................... [RUN]
+21:07:36  69 of 75 PASS unique_stg_customers_customer_id ................................. [PASS in 0.04s]
+21:07:36  71 of 75 START test unique_stg_orders_order_id ................................. [RUN]
+21:07:36  68 of 75 FAIL 1 return_quantity_bounds ......................................... [FAIL 1 in 0.09s]
+21:07:36  67 of 75 PASS return_eligibility ............................................... [PASS in 0.13s]
+21:07:36  72 of 75 START test unique_stg_payments_order_id ............................... [RUN]
+21:07:36  73 of 75 START test unique_stg_payments_payment_id ............................. [RUN]
+21:07:36  71 of 75 FAIL 1 unique_stg_orders_order_id ..................................... [FAIL 1 in 0.09s]
+21:07:36  74 of 75 START test unique_stg_products_product_id ............................. [RUN]
+21:07:36  73 of 75 PASS unique_stg_payments_payment_id ................................... [PASS in 0.08s]
+21:07:36  75 of 75 START test unique_stg_returns_return_id ............................... [RUN]
+21:07:36  74 of 75 PASS unique_stg_products_product_id ................................... [PASS in 0.04s]
+21:07:36  72 of 75 PASS unique_stg_payments_order_id ..................................... [PASS in 0.10s]
+21:07:36  70 of 75 PASS unique_stg_order_items_order_item_id ............................. [PASS in 0.17s]
+21:07:36  75 of 75 PASS unique_stg_returns_return_id ..................................... [PASS in 0.04s]
+21:07:36  
+21:07:36  Finished running 75 data tests in 0 hours 0 minutes and 2.02 seconds (2.02s).
+21:07:37  
+21:07:37  Completed with 9 errors, 0 partial successes, and 0 warnings:
+21:07:37  
+21:07:37  Failure in test accepted_values_stg_orders_status__completed__pending__cancelled (models/staging/staging.yml)
+21:07:37    Got 1 result, configured to fail if != 0
+21:07:37  
+21:07:37    compiled code at target/compiled/retail_analytics/models/staging/staging.yml/accepted_values_stg_orders_c217213702443ee7b09a23a60d631f4d.sql
+21:07:37  
+21:07:37    See test failures:
+  ------------------------------------------------------------------------------------------------------------------
+  select * from "postgres"."analytics_dbt_test__audit"."accepted_values_stg_orders_c217213702443ee7b09a23a60d631f4d"
+  ------------------------------------------------------------------------------------------------------------------
+21:07:37  
+21:07:37  Failure in test column_range_stg_products_list_price_cents__1 (models/staging/staging.yml)
+21:07:37    Got 1 result, configured to fail if != 0
+21:07:37  
+21:07:37    compiled code at target/compiled/retail_analytics/models/staging/staging.yml/column_range_stg_products_list_price_cents__1.sql
+21:07:37  
+21:07:37    See test failures:
+  ----------------------------------------------------------------------------------------------------
+  select * from "postgres"."analytics_dbt_test__audit"."column_range_stg_products_list_price_cents__1"
+  ----------------------------------------------------------------------------------------------------
+21:07:37  
+21:07:37  Failure in test not_null_stg_customers_region (models/staging/staging.yml)
+21:07:37    Got 1 result, configured to fail if != 0
+21:07:37  
+21:07:37    compiled code at target/compiled/retail_analytics/models/staging/staging.yml/not_null_stg_customers_region.sql
+21:07:37  
+21:07:37    See test failures:
+  ------------------------------------------------------------------------------------
+  select * from "postgres"."analytics_dbt_test__audit"."not_null_stg_customers_region"
+  ------------------------------------------------------------------------------------
+21:07:37  
+21:07:37  Failure in test refund_reconciliation (tests/refund_reconciliation.sql)
+21:07:37    Got 1 result, configured to fail if != 0
+21:07:37  
+21:07:37    compiled code at target/compiled/retail_analytics/tests/refund_reconciliation.sql
+21:07:37  
+21:07:37    See test failures:
+  ----------------------------------------------------------------------------
+  select * from "postgres"."analytics_dbt_test__audit"."refund_reconciliation"
+  ----------------------------------------------------------------------------
+21:07:37  
+21:07:37  Failure in test payment_reconciliation (tests/payment_reconciliation.sql)
+21:07:37    Got 2 results, configured to fail if != 0
+21:07:37  
+21:07:37    compiled code at target/compiled/retail_analytics/tests/payment_reconciliation.sql
+21:07:37  
+21:07:37    See test failures:
+  -----------------------------------------------------------------------------
+  select * from "postgres"."analytics_dbt_test__audit"."payment_reconciliation"
+  -----------------------------------------------------------------------------
+21:07:37  
+21:07:37  Failure in test relationships_stg_orders_customer_id__customer_id___ref_stg_customers_ (models/staging/staging.yml)
+21:07:37    Got 1 result, configured to fail if != 0
+21:07:37  
+21:07:37    compiled code at target/compiled/retail_analytics/models/staging/staging.yml/relationships_stg_orders_18219defb6a05cbeb0cb6c9dc51b51c3.sql
+21:07:37  
+21:07:37    See test failures:
+  ----------------------------------------------------------------------------------------------------------------
+  select * from "postgres"."analytics_dbt_test__audit"."relationships_stg_orders_18219defb6a05cbeb0cb6c9dc51b51c3"
+  ----------------------------------------------------------------------------------------------------------------
+21:07:37  
+21:07:37  Failure in test order_total_reconciliation (tests/order_total_reconciliation.sql)
+21:07:37    Got 2 results, configured to fail if != 0
+21:07:37  
+21:07:37    compiled code at target/compiled/retail_analytics/tests/order_total_reconciliation.sql
+21:07:37  
+21:07:37    See test failures:
+  ---------------------------------------------------------------------------------
+  select * from "postgres"."analytics_dbt_test__audit"."order_total_reconciliation"
+  ---------------------------------------------------------------------------------
+21:07:37  
+21:07:37  Failure in test return_quantity_bounds (tests/return_quantity_bounds.sql)
+21:07:37    Got 1 result, configured to fail if != 0
+21:07:37  
+21:07:37    compiled code at target/compiled/retail_analytics/tests/return_quantity_bounds.sql
+21:07:37  
+21:07:37    See test failures:
+  -----------------------------------------------------------------------------
+  select * from "postgres"."analytics_dbt_test__audit"."return_quantity_bounds"
+  -----------------------------------------------------------------------------
+21:07:37  
+21:07:37  Failure in test unique_stg_orders_order_id (models/staging/staging.yml)
+21:07:37    Got 1 result, configured to fail if != 0
+21:07:37  
+21:07:37    compiled code at target/compiled/retail_analytics/models/staging/staging.yml/unique_stg_orders_order_id.sql
+21:07:37  
+21:07:37    See test failures:
+  ---------------------------------------------------------------------------------
+  select * from "postgres"."analytics_dbt_test__audit"."unique_stg_orders_order_id"
+  ---------------------------------------------------------------------------------
+21:07:37  
+21:07:37  Done. PASS=66 WARN=0 ERROR=9 SKIP=0 NO-OP=0 TOTAL=75
