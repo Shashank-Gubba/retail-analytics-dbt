@@ -1,0 +1,9 @@
+mode,campaign,eligible,max_contacts,allocated_contacts,allocated_spend_usd,projected_net_profit_usd,projected_point_net_profit_usd
+conservative,Email,True,1250,1250,2500.0,93329.63371345798,156578.78999999995
+conservative,SMS,True,1250,700,3500.0,15650.693044714777,48334.54079999994
+conservative,Paid social,False,0,0,0.0,0.0,-0.0
+conservative,Paid search,False,0,0,0.0,0.0,-0.0
+point_estimate,Email,True,1250,1250,2500.0,156578.78999999995,156578.78999999995
+point_estimate,SMS,True,1250,700,3500.0,48334.54079999994,48334.54079999994
+point_estimate,Paid social,False,0,0,0.0,0.0,-0.0
+point_estimate,Paid search,False,0,0,0.0,0.0,-0.0
