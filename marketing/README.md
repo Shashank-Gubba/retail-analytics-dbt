@@ -1,77 +1,67 @@
-# Marketing experiments and budget allocation
+# Marketing A/B tests
 
-The retail mart does not contain campaign exposure, assignment or cost data. This is a **simulation**, not a historical attribution study. It exercises the full decision process on the same V1 transactions and does not change any V1 rows or reporting tables. ChatGPT assisted with this implementation.
+The original dataset has sales and returns but no campaign history. I wanted to see which campaigns would be worth funding if the retailer had a limited marketing budget.
 
-## Run
+This module simulates a campaign pilot using the existing transactions. The campaign responses and costs are assumed, so none of the results represent actual marketing performance.
 
-From the repository root, install the separate statistics dependencies:
+## Setup
+
+Run from the repository root:
 
 ```bash
-python -m pip install -r marketing/requirements.txt
-python -m unittest discover -s marketing -v
+pip install -r marketing/requirements.txt
 python marketing/run.py --budget 6000 --output reports/run-marketing
+python -m unittest discover -s marketing -v
 ```
 
-The default replay regenerates the published V1 sample (100,000 orders, seed 42, as of 2026-12-19) using the existing generator; its completed-order totals are checked by a regression test. Use a new report directory on each run.
+The default run uses the same V1 generator, seed 42 and snapshot date (2026-12-19). It saves the assignments, contact events, spend, customer outcomes and results as CSVs without modifying V1.
 
-Alternatively, after a **successful clean** V1 pipeline run, install the existing repository requirements as well and use PostgreSQL marts read-only:
+To use the published PostgreSQL marts instead, run V1 with clean data, install `requirements.txt`, set the DB environment variables and use:
 
 ```bash
-python -m pip install -r requirements.txt
 python marketing/run.py --source warehouse --as-of 2026-12-19 --budget 6000 --output reports/run-marketing-db
 ```
 
-Set the DB environment variables as described in the V1 setup instructions and supply the actual clean snapshot date; the code requires completed-order coverage through that date. This mode reads `analytics_marts.dim_customers` and `analytics_marts.fct_orders` (the prefix follows `DB_SCHEMA`). Warehouse mode has not been integration-tested in the development environment; the offline replay has been.
+Use the date of your clean snapshot and a new output directory each time.
 
-## Experimental design
+## Experiment
 
-- One randomized customer per row. Four mutually exclusive two-arm experiments; 1,250 treatment and 1,250 control customers per channel in the full replay. Customers with zero orders stay in the denominator.
-- Assign to treatment/control independently of historical pilot outcomes, then retrospectively simulate contact and incremental purchasing. Each simulated treatment customer has one contact; controls receive none.
-- Use a 28-day outcome window (2026-10-23 through 2026-11-19 inclusive). Leave 30 days for returns to mature at the snapshot date. Additional treatment purchases independently occur with the artificial probabilities below, sampling the net sales and gross profit of completed orders from the *preceding* 28 days. This keeps the order value distribution tied to V1. Historical purchases remain unchanged; experimental purchases exist only in the simulation.
+The pilot splits 10,000 customers into four groups of 2,500, with 1,250 control and 1,250 treatment customers per campaign. Each customer can belong to only one campaign. Customers who place no orders still count towards that group's results.
 
-| Channel | Assumed contact cost | Assumed probability of one extra purchase |
+The pilot runs from October 23 to November 19, 2026, leaving 30 days before the snapshot to account for returns. Extra simulated purchases use order values from the preceding 28 days rather than a separate price distribution.
+
+| Campaign | Cost per contact | Assumed chance of an extra order |
 |---|---:|---:|
 | Email | $2 | 25% |
 | SMS | $5 | 17% |
 | Paid social | $12 | 7% |
 | Paid search | $16 | 0% |
 
-These are illustrative model inputs, not industry benchmarks. The pilot's $43,750 simulated spend is distinct from the configurable **future** allocation budget. The synthetic transaction generator has unusually high order values, and these chosen response probabilities create unusually large estimated ROI. Neither should be used as a real-world forecast.
+Gross profit per assigned customer is the primary metric. Conversion is useful for comparison, but it doesn't account for the cost of acquiring an order. The model uses Welch's t-test, with Holm-adjusted p-values for the four comparisons. Net incremental profit is the difference in average gross profit between groups, multiplied by the treatment size, minus campaign spend.
 
-## Analysis and allocation
+## Results
 
-The primary metric is gross profit per assigned customer, net of returns and cost of goods but before advertising costs. Estimate the intent-to-treat effect as the treatment mean minus the control mean, using the Welch two-sample t-test and 95% intervals. Holm-adjust p-values across the four primary comparisons. Conversion rate lift is descriptive; it is not a second significance gate.
+| Campaign | Conversion lift | Adjusted p-value | Pilot spend | Incremental net profit |
+|---|---:|---:|---:|---:|
+| Email | +11.12 pp | <0.001 | $2,500 | $156,579 |
+| SMS | +8.16 pp | 0.000227 | $6,250 | $86,312 |
+| Paid social | +5.28 pp | 0.635 | $15,000 | -$3,854 |
+| Paid search | -1.36 pp | 0.494 | $20,000 | -$45,190 |
 
-- Estimated incremental sales = (mean treatment sales − mean control sales) × treatment size.
-- Estimated incremental gross profit = (mean treatment gross profit − mean control gross profit) × treatment size.
-- Net incremental profit = incremental gross profit − campaign spend.
-- Incremental ROAS = incremental sales / campaign spend.
-- Incremental profit ROI = net incremental profit / campaign spend.
-- Budget decision: maximize projected incremental net profit with integer contacts, total spend at or under budget, and no more contacts per channel than its tested treatment count. The conservative policy requires a positive adjusted effect and a Bonferroni simultaneous lower confidence bound exceeding cost per contact. It maximizes lower-bound net profit; a point-estimate scenario is also reported. Neither policy forces spending the entire budget.
+Paid social looks good if you only look at conversion. Once campaign spend is deducted, the estimated incremental profit is negative. Email and SMS are the only campaigns with a simultaneous lower confidence bound on gross profit per contact above the contact cost.
 
-This linear allocation assumes comparable future customers, fixed contact costs, and constant marginal response up to the tested volume cap. It does not estimate saturation, channel interactions, additional reach or customer fatigue. Confidence bounds refer to the pilot effect, not guaranteed future returns.
+The pilot spends $43,750. The $6,000 budget is for the next round, not the original pilot. The integer optimizer allocates $2,500 to email and $3,500 to SMS, using the conservative profit estimates. It does not allocate more contacts than were tested. With a $12,000 budget it spends only $8,750 and leaves the rest unused.
 
-## Default replay results
+Full results: [campaign metrics](examples/campaign_results.csv) and [budget allocation](examples/budget_allocation.csv).
 
-| Campaign | Control conversion | Treatment conversion | Incremental GP / customer | Holm p | Pilot spend | Net incremental profit | Profit ROI |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Email | 50.72% | 61.84% | $127.26 | 1.53e-9 | $2,500 | $156,578.79 | 6,263.15% |
-| SMS | 50.48% | 58.64% | $74.05 | 0.000227 | $6,250 | $86,311.68 | 1,380.99% |
-| Paid social | 49.92% | 55.20% | $8.92 | 0.635 | $15,000 | −$3,854.29 | −25.70% |
-| Paid search | 48.88% | 47.52% | −$20.15 | 0.494 | $20,000 | −$45,189.98 | −225.95% |
+## What I'd improve next
 
-For the illustrative $6,000 next budget, both policies allocate $2,500 to Email (1,250 contacts) and $3,500 to SMS (700 contacts). The modeled point net profit is $204,913; the simultaneous lower-bound scenario is $108,980. If the budget is increased to $12,000, the optimizer stops at the $8,750 combined tested-volume cap and leaves $3,250 unspent. These are simulation outputs, **not** real business savings.
+- Use real campaign assignments and spend instead of simulated responses.
+- Model diminishing returns at higher spend. The current optimizer assumes a fixed response and contact cost.
+- Plan sample sizes before running the experiments.
 
-## Outputs
+The ROI in this simulation is unusually high because the original synthetic orders have high values and the response assumptions favor email and SMS. I would not use these numbers to forecast real revenue.
 
-The report directory contains:
-- `campaigns.csv`, `experiment_assignments.csv`, `campaign_events.csv`, `campaign_spend.csv`, `simulated_orders.csv`
-- `customer_outcomes.csv` (one record per assigned customer)
-- `campaign_results.csv` (lift, effect, intervals, adjusted p-values, incremental ROI)
-- `budget_allocation.csv` and `summary.json` (both policies)
+All nine tests pass on the V1 replay. The read-only warehouse path still needs an integration test; there are no additional dbt marketing models or Power BI dashboard yet.
 
-The results can be imported into Power BI. There are no new dbt marketing models or dashboard yet. To use this with actual marketing data, replace the simulator with real experiment assignment, spend and observed post-assignment outcomes, define an outcome window and sample size before launch, and validate exposure and measurement before analysis.
-
-## Validation
-
-Nine unit/regression tests cover randomization, controls, zero-order customers, time windows, economic metrics, Holm correction, integer budget constraints and the original V1 published totals. The full replay and two budget runs were executed with Python 3.12, NumPy 2.3.5 and SciPy 1.17.0.
+[AI-use note](../README.md#ai-use)

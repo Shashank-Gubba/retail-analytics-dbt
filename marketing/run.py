@@ -1,4 +1,4 @@
-"""Run the marketing experiment from a V1 replay or read-only dbt marts."""
+"""Run the simulated pilot using V1 data."""
 import argparse
 import csv
 import json
@@ -17,8 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 
 def replay(orders_requested, seed, as_of):
-    # Reuse the V1 generator unchanged. Reconstruct its completed-order mart at
-    # identical grain and in cents, following int_order_items / fct_orders.
+    # Match the V1 fact table so the replay can run without Postgres.
     from generate_data import generate
     tables = generate(orders_requested, seed, as_of, dirty=False)
     refunds = defaultdict(lambda: [0, 0])
@@ -39,7 +38,7 @@ def replay(orders_requested, seed, as_of):
 
 
 def warehouse():
-    # Only read the previously published V1 marts, not the potentially dirty raw snapshot.
+    # Read the published marts, never the raw tables.
     from load_data import connect
     from psycopg2 import sql
     schema = os.getenv("DB_SCHEMA", "analytics") + "_marts"
@@ -84,8 +83,7 @@ def run(args):
         customers, orders = replay(args.orders, args.data_seed, args.as_of)
     else:
         customers, orders = warehouse()
-    # Returns in V1 can arrive up to 30 days after purchase. Leave a full 30-day
-    # buffer before the snapshot date and require a same-length donor window.
+    # V1 allows returns up to 30 days after purchase.
     if not orders or any(o.customer_id not in customers for o in orders):
         raise ValueError("Empty or orphaned completed orders")
     latest_order = max(o.order_date for o in orders)
@@ -105,7 +103,7 @@ def run(args):
     point = allocate_budget(results, int(cents), "point_estimate")
 
     output = args.output
-    # A fresh report directory prevents stale files masquerading as results.
+    # Don’t overwrite the output of an earlier test run.
     output.mkdir(parents=True, exist_ok=False)
     write_rows(output / "campaigns.csv", [
         {**asdict(c), "start_date": start.isoformat(), "end_date": end.isoformat()}
@@ -118,23 +116,35 @@ def run(args):
     write_rows(output / "customer_outcomes.csv", outcomes)
     write_rows(output / "campaign_results.csv", results)
     write_rows(output / "budget_allocation.csv", allocation + point)
-    summary = dict(
-        note="Simulated campaign responses, not measured historical marketing impact.",
-        source=args.source, as_of=args.as_of.isoformat(), experiment_seed=args.seed,
-        data_seed=args.data_seed if args.source == "replay" else None,
-        pilot_start=start.isoformat(), pilot_end=end.isoformat(),
-        customers=len(customers), completed_historical_orders=len(orders),
-        historical_sales_usd=sum(o.net_sales_cents for o in orders) / 100,
-        historical_gross_profit_usd=sum(o.gross_profit_cents for o in orders) / 100,
-        randomized_customers=len(assignments), simulated_incremental_orders=len(extra_orders),
-        total_pilot_spend_usd=sum(s["spend_cents"] for s in spend) / 100,
-        next_pilot_budget_usd=float(args.budget),
-        plans=[dict(mode=mode, spent_usd=sum(r["allocated_spend_usd"] for r in rows),
-                    unspent_usd=float(args.budget) - sum(r["allocated_spend_usd"] for r in rows),
-                    projected_net_profit_usd=sum(r["projected_net_profit_usd"] for r in rows),
-                    projected_point_net_profit_usd=sum(r["projected_point_net_profit_usd"] for r in rows))
-               for mode, rows in [("conservative", allocation), ("point_estimate", point)]],
-    )
+    plans = []
+    for mode, rows in [("conservative", allocation), ("point_estimate", point)]:
+        spent = sum(row["allocated_spend_usd"] for row in rows)
+        plans.append({
+            "mode": mode,
+            "spent_usd": spent,
+            "unspent_usd": float(args.budget) - spent,
+            "projected_net_profit_usd": sum(row["projected_net_profit_usd"] for row in rows),
+            "projected_point_net_profit_usd": sum(row["projected_point_net_profit_usd"] for row in rows),
+        })
+
+    summary = {
+        "note": "Simulated campaign responses, not measured historical marketing impact.",
+        "source": args.source,
+        "as_of": args.as_of.isoformat(),
+        "experiment_seed": args.seed,
+        "data_seed": args.data_seed if args.source == "replay" else None,
+        "pilot_start": start.isoformat(),
+        "pilot_end": end.isoformat(),
+        "customers": len(customers),
+        "completed_historical_orders": len(orders),
+        "historical_sales_usd": sum(o.net_sales_cents for o in orders) / 100,
+        "historical_gross_profit_usd": sum(o.gross_profit_cents for o in orders) / 100,
+        "randomized_customers": len(assignments),
+        "simulated_incremental_orders": len(extra_orders),
+        "total_pilot_spend_usd": sum(row["spend_cents"] for row in spend) / 100,
+        "next_pilot_budget_usd": float(args.budget),
+        "plans": plans,
+    }
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
 

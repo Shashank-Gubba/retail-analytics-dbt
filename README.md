@@ -2,7 +2,7 @@
 
 I started this project to practice dbt on a separate retail dataset, with data quality as a first-class part of the pipeline. The question I wanted to answer was simple: how do we keep bad transactions from showing up in a sales dashboard?
 
-The first version uses a full refresh and deliberately corrupts a copy of the input data to test whether the warehouse catches the errors. I used ChatGPT to implement and test V1; I chose the retail and data quality focus and am working through the modeling decisions before adding new features.
+The first version uses a full refresh and deliberately corrupts a copy of the input data to test whether the warehouse catches the errors.
 
 ## How it works
 
@@ -62,6 +62,10 @@ select
 from analytics_marts.fct_orders;
 ```
 
+## Marketing experiments
+
+The [marketing module](marketing/README.md) uses the V1 sales data to simulate A/B tests for four campaigns and allocate a limited budget based on incremental profit. Marketing data is simulated; none of the existing sales tables are changed.
+
 ## Where I'm taking this
 
 - Track changes to customer region and loyalty segment with SCD Type 2.
@@ -72,3 +76,7 @@ from analytics_marts.fct_orders;
 The current pipeline stops before it rebuilds marts when a critical pre-mart test fails. It doesn't yet have a transactional publish/rollback step for failures after marts are built.
 
 [Data model and assumptions](docs/data-model.md) · [Quality gate and audit logs](docs/quality-gate.md) · [Customer history design notes](docs/customer-history.md)
+
+## AI use
+
+ChatGPT assisted with the implementation, testing and documentation of V1 and the marketing module. I chose the project goals and am working through the modeling decisions.
